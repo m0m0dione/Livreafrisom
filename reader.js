@@ -107,7 +107,15 @@ document.addEventListener('DOMContentLoaded', () => {
       pageNum = preview ? Math.min(savedPage, PREVIEW_MAX_PAGES) : savedPage;
     }
 
-    
+    if (preview) {
+      document.getElementById('userBadge').textContent = `Extrait (${PREVIEW_MAX_PAGES} pages)`;
+      document.getElementById('watermarkOverlay').textContent = `Afrisom • Extrait Gratuit`;
+      logoutBtn.textContent = "Se connecter";
+      if (buyFullBtn) buyFullBtn.style.display = 'inline-flex';
+    } else {
+      document.getElementById('userBadge').textContent = `Lecteur : ${label}`;
+    }
+
     initPDF();
   }
 });
